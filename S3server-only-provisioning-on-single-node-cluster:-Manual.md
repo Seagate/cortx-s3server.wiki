@@ -27,4 +27,5 @@
 3. Add repository for CORTX
     > yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/cortx_iso/
 4. Install MOTR and S3 Server
-    > yum install -y --nogpgcheck cortx-motr cortx-s3server
+    > $yum install -y --nogpgcheck cortx-motr cortx-s3server
+5. 
