@@ -77,26 +77,26 @@
     > $yum -y install consul-1.7.8 
     > $yum install -y --nogpgcheck cortx-hare
     > 
-    > Set hostname as node name
+2. Set hostname as node name
     >
     > $hostname > /var/lib/hare/node-name
     >
-2. Create virtual devices
+3. Create virtual devices
     >
     > $m0setup
-3. Configure lnet
+4. Configure lnet
     * Create file: /etc/modprobe.d/lnet.conf
     * Add below line in the file:
         > options lnet networks=tcp(eth0) config_on_load=1
     * Start lnet service
         > $service lnet start   
-4. Create CDF file: /tmp/singlenode.yaml
+5. Create CDF file: /tmp/singlenode.yaml
     > Sample CDF file to be added
-5. bootstrap hctl
+6. bootstrap hctl
     > 
     > $hctl bootstrap --mkfs /tmp/singlenode.yaml
     >
-6. Check status
+7. Check status
     >
     > $hctl status
     >  
