@@ -19,7 +19,7 @@
     > $yum install openldap-servers openldap-clients
 
 # Install cortx-s3server and cortx-motr packages
-### Use appropriate build paths. We have used custom build 319 has been used
+### Use appropriate build paths. We have used custom build 319 below.
 1. Add S3 server dependencies repository
     > $yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
 2. Add repository for luster
