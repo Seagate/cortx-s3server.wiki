@@ -16,7 +16,7 @@
 3. Install haproxy
     > $yum install haproxy
 4. Install openldap server and client
-    > yum install openldap-servers openldap-clients
+    > $yum install openldap-servers openldap-clients
 
 # Install cortx-s3server and cortx-motr packages
 ### Use appropriate build paths. We have used custom build 319 has been used
@@ -25,7 +25,48 @@
 2. Add repository for luster
     > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/
 3. Add repository for CORTX
-    > yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/cortx_iso/
+    > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/cortx_iso/
 4. Install MOTR and S3 Server
     > $yum install -y --nogpgcheck cortx-motr cortx-s3server
-5. 
+5. Create a JSON configuration file, which will act as py-utils:confstore back-end.
+    > Example config file:
+    >
+    `{
+       "cluster": {
+         "cluster_id": "353f5ad1-afa8-4a3f-b55f-cbae4a687107",
+         "node_count": "1",
+         "server": [{
+           "hostname": "ssc-vm-1997.colo.seagate.com",
+           "roles": "primary,openldap_master",
+           "network": {
+             "data": {
+               "private_ip": "10.20.345.678"
+             }
+           }
+         }],
+         "openldap": {
+           "sgiampassword": "gAAAAABf_SlQI9dLENG65yPaM-6inlGmJxlA0iV-7mPTIqW5Ftm9pjJfadPgQTcApPJ7VbYkDblQpPRkoZhQPRVuCpOGqKeGxg==",
+           "rootdnpassword": "gAAAAABf_SmK0mbcA1zqNbbhKGK0U4lCmnFX97w-fNWsnPDLu1Puzac1gWrT8G3E4RpTx3H9kKBi5dZAGmW_skUesXSsH_0gwQ=="
+         }
+       }
+    }`
+    >
+    >
+    * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file:
+    * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
+    > 
+    > $s3cipher --generate_key --const_key openldap
+    >
+    > $s3cipher --encrypt --data 'IAM password of your choice' --key 'key received from above command'
+    >
+    > $s3cipher --encrypt --data 'rootdn password of your choice' --key 'key received from above command'
+
+# S3server Provisioning
+### S3:Post_Install
+    No-Op
+### S3:Config
+    $/opt/seagate/cortx/s3/bin/s3_setup --updateclusterid --createauthjkspassword --configldap --confurl "json:///path/to/confstore.json"
+### S3:init
+    $/opt/seagate/cortx/s3/bin/s3_setup --s3backgrounddelete --s3recoverytool --confurl "json:///path/to/confstore.json"
+
+ 
