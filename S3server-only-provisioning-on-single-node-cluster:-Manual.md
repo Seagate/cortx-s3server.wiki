@@ -69,4 +69,34 @@
 ### S3:init
     $/opt/seagate/cortx/s3/bin/s3_setup --s3backgrounddelete --s3recoverytool --confurl "json:///path/to/confstore.json"
 
- 
+# Start s3server and motr for I/O
+1. Install Hare
+    >
+    > $yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
+    >
+    > $yum -y install consul-1.7.8 
+    > $yum install -y --nogpgcheck cortx-hare
+    > 
+    > Set hostname as node name
+    >
+    > $hostname > /var/lib/hare/node-name
+    >
+2. Create virtual devices
+    >
+    > $m0setup
+3. Configure lnet
+    * Create file: /etc/modprobe.d/lnet.conf
+    * Add below line in the file:
+        > options lnet networks=tcp(eth0) config_on_load=1
+    * Start lnet service
+        > $service lnet start   
+4. Create CDF file: /tmp/singlenode.yaml
+    > Sample CDF file to be added
+5. bootstrap hctl
+    > 
+    > $hctl bootstrap --mkfs /tmp/singlenode.yaml
+    >
+6. Check status
+    >
+    > $hctl status
+    >  
