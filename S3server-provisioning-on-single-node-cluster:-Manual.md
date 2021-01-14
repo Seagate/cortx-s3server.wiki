@@ -17,6 +17,7 @@
     > $yum install haproxy
 4. Install openldap server and client
     > $yum install openldap-servers openldap-clients
+5. Install and configure Kafka (Will be required after cortx-message-bus integration)
 
 # Install cortx-s3server and cortx-motr packages
 ### Use appropriate build paths. We have used custom build 399 below.
