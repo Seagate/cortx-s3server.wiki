@@ -62,7 +62,7 @@
     >
     > $s3cipher --encrypt --data 'rootdn password of your choice' --key 'key received from above command'
 
-# S3server Provisioning
+# S3server Mini Provisioning 
 ### S3:Post_Install
     No-Op
 ### S3:Config
