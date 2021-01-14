@@ -100,4 +100,20 @@
 7. Check status
     >
     > $hctl status
-    >  
+    >
+8. Start s3authserver
+    >
+    > $ systemctl restart s3authserver.service
+    >
+9. Add below entries in /etc/hosts file of the client node
+    > iam.seagate.com
+    > s3.seagate.com
+    * Sample entry in /etc/hosts:
+    > 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 iam.seagate.com s3.seagate.com
+    >
+10. To install s3iamcli:
+    >
+    > $ yum install --nogpgcheck cortx-s3iamcli
+    >
+    > iamadmin password would be the one which we set above in confstore config file (in decrypted format)
+    >
