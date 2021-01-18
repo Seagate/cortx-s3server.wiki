@@ -1,3 +1,8 @@
+# Baseline to be made available:
+1. CentOS7.8 network/storage stack
+2. Cortx-py-utils
+3. Cortx-motr service installed and configured.
+
 # Pre-Requisites:
 1. cortx-py-utils
     > - [Install Steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)
