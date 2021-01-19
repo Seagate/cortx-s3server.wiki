@@ -25,7 +25,7 @@
 5. Install and configure Kafka (Will be required after cortx-message-bus integration)
 
 # Install cortx-s3server and cortx-motr packages
-### Use appropriate build paths. We have used custom build 399 below. Also use s3server branch: "mini-provisioner" till further notice.
+### Use appropriate build paths. We have used custom build 399 below, just for referecne. Use s3server branch: "mini-provisioner" for creating custom builds, till further notice.
 1. Add S3 server dependencies repository
     > $yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
 2. Add repository for luster
