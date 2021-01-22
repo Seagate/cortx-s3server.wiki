@@ -126,5 +126,7 @@
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
     > In case of configuration failure or re-configuration, cleanup the configurations by running - /opt/seagate/cortx/s3/reset/clean_open_ldap_by_s3.sh.
+    >
     > Install openldap server and client -> $yum install openldap-servers openldap-clients
+    >
     > Follow the "S3server Mini Provisioning" section again.
