@@ -80,7 +80,8 @@
     >
     > $yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
     >
-    > $yum -y install consul-1.7.8 
+    > $yum -y install consul-1.7.8
+    >
     > $yum install -y --nogpgcheck cortx-hare
     > 
 2. Set hostname as node name
