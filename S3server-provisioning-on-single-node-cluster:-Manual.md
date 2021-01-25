@@ -38,24 +38,108 @@
     > Example config file:
     >
     `{
-       "cluster": {
-         "cluster_id": "353f5ad1-afa8-4a3f-b55f-cbae4a687107",
-         "node_count": "1",
-         "server": [{
-           "hostname": "ssc-vm-1997.colo.seagate.com",
-           "roles": "primary,openldap_master",
-           "network": {
-             "data": {
-               "private_ip": "10.20.345.678"
-             }
-           }
-         }],
-         "openldap": {
-           "sgiampassword": "gAAAAABf_SlQI9dLENG65yPaM-6inlGmJxlA0iV-7mPTIqW5Ftm9pjJfadPgQTcApPJ7VbYkDblQpPRkoZhQPRVuCpOGqKeGxg==",
-           "rootdnpassword": "gAAAAABf_SmK0mbcA1zqNbbhKGK0U4lCmnFX97w-fNWsnPDLu1Puzac1gWrT8G3E4RpTx3H9kKBi5dZAGmW_skUesXSsH_0gwQ=="
-         }
-       }
-    }`
+  "haproxy": {
+    "backend": {
+      "s3authserver": {
+        "ssl_enabled": false
+      },
+      "s3server": {
+        "ssl_enabled": false
+      }
+    },
+    "frontend": {
+      "s3authserver": {
+        "ssl_enabled": true
+      },
+      "s3server": {
+        "ssl_enabled": true
+      }
+    },
+    "nbproc": 12
+  },
+  "openldap": {
+    "root": {
+      "user": "admin",
+      "secret": "gAAAAABgDlLHF9PDux-QXGqhODj_FHlQYxDGBQiQhkvKvnCMpok9VcmOotG41pPrGDNPt7a2MHITnSQHhhA58j4LrayOgKVVpQ=="
+    },
+    "sgiam": {
+      "user": "sgiamadmin",
+      "secret": "gAAAAABgDlKiFZ9HTnmufHXq0aTxv1NJV23M8el4eAwMjo6Ke4VLCMvo7-dJ0tbEUnB6vLX77vB1HJQXkHCUjC36n8Bc4TMHsg=="
+    }
+  },
+  "cluster": {
+    "env_type": "VM",
+    "cluster_id": "123e4567-e89b-12d3-a456-426614174000",
+    "cluster_ip": "127.0.0.1",
+    "dns_servers": [
+      "8.8.8.8"
+    ],
+    "mgmt_vip": "127.0.0.1",
+    "server_nodes": {
+      "7c4fd75dfedd7662e6a39b0a53274922": "srvnode_1"
+    },
+    "storage_sets": {
+      "storageset_1": [
+        "srvnode_1", "srvnode_2", "srvnode_3"
+      ],
+      "storageset_2": [
+        "srvnode_4", "srvnode_5", "srvnode_6"
+      ]
+    },
+    "search_domains": [
+      "seagate.com"
+    ],
+    "srvnode_1": {
+      "roles": [
+        "primary",
+        "openldap_master"
+      ],
+      "s3instance_count": "11",
+      "site_id": "DC01",
+      "rack_id": "RC01",
+      "node_id": "SN01",
+      "storage_set_id": "ST01",
+      "machine_id": "7c4fd75dfedd7662e6a39b0a53274922",
+      "bmc": {
+        "ip": "127.0.0.1",
+        "secret": "gAAAAABf_olR3fuoopQX3EnCduAjWchcVSRKp19eXI8D817Y0U8jq4ai4EE_7EpR9kwdwaFVe3vf-lPVgsHy5Uf7-ZdDO1CQmA==",
+        "user": "root"
+      },
+      "hostname": "ssc-vm-2135.colo.seagate.com",
+      "network": {
+        "data": {
+          "gateway": "255.255.255.0",
+          "interfaces": [
+            "eth1",
+            "eth2"
+          ],
+          "netmask": "255.255.255.0",
+          "public_ip": "127.0.0.1",
+          "private_ip": "192.168.50.246",
+          "roaming_ip": "127.0.0.1"
+        },
+        "mgmt": {
+          "gateway": "127.0.0.1",
+          "interfaces": [
+            "eth0"
+          ],
+          "netmask": "255.255.255.0",
+          "public_ip": "127.0.0.1"
+        }
+      },
+      "storage": {
+        "enclosure_id": "enclosure_1",
+        "data_devices": [
+          "/dev/sde"
+        ],
+        "metadata_devices": [
+          "/dev/sdd"
+        ]
+      }
+    }
+  }
+}
+`
     >
     >
     * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file:
