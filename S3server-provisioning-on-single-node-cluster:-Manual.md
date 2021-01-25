@@ -71,9 +71,9 @@
 ### S3:Post_Install
     No-Op
 ### S3:Config
-    $/opt/seagate/cortx/s3/bin/s3_setup --updateclusterid --createauthjkspassword --configldap --confighaproxy --confurl "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/confstore.json"
 ### S3:init
-    $/opt/seagate/cortx/s3/bin/s3_setup --s3backgrounddelete --s3recoverytool --confurl "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/confstore.json"
 
 # Start s3server and motr for I/O
 1. Install Hare
