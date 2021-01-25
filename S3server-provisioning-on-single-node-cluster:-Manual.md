@@ -142,7 +142,10 @@
 `
     >
     >
-    * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file:
+    * Replace correct values of **cluster.network.data.private_ip, cluster.server_nodes, cluster.{server_nodeN}.s3instance_count** and **cluster.{server_nodeN}.hostname** accordingly as per your VM information.
+
+    * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file.
+
     * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
     > 
     > $s3cipher --generate_key --const_key openldap
