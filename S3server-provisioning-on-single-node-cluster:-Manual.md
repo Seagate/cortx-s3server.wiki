@@ -156,7 +156,7 @@
 
 # S3server Mini Provisioning 
 ### S3:Post_Install
-    No-Op
+    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/confstore.json"
 ### S3:Config
     $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/confstore.json"
 ### S3:init
