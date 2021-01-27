@@ -94,7 +94,7 @@
         "primary",
         "openldap_master"
       ],
-      "s3instance_count": "11",
+      "s3_instances": "11",
       "site_id": "DC01",
       "rack_id": "RC01",
       "node_id": "SN01",
