@@ -1,8 +1,3 @@
-# Baseline to be made available:
-1. CentOS7.8 network/storage stack
-2. Cortx-py-utils
-3. Cortx-motr service installed and configured.
-
 # Pre-Requisites:
 1. cortx-py-utils
     > - [Install Steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)
@@ -23,6 +18,17 @@
 4. Install openldap server and client
     > $yum install openldap-servers openldap-clients
 5. Install and configure Kafka (Will be required after cortx-message-bus integration)
+
+## Confstore keys accessed by s3server provisioning
+1. cluster>cluster_id
+2. cluster>env_type
+3. cluster>server_nodes
+4. cluster>{server_node}>hostname
+5. cluster>{server_node}>network>data>public_ip
+6. cluster>{server_node}>network>data>provate_ip
+7. cluster>{server_node}>s3_instances
+8. openldap>root>secret
+9. openldap>sgiam>secret
 
 # Install cortx-s3server and cortx-motr packages
 ### Use appropriate build paths. We have used custom build 399 below, just for referecne. Use s3server branch: "mini-provisioner" for creating custom builds, till further notice.
