@@ -148,7 +148,7 @@
 `
     >
     >
-    * Replace correct values of **cluster.network.data.private_ip, cluster.server_nodes, cluster.{server_nodeN}.s3instance_count** and **cluster.{server_nodeN}.hostname** accordingly as per your VM information.
+    * Replace correct values of **cluster.network.data.private_ip, cluster.server_nodes, cluster.{server_nodeN}.s3_instances** and **cluster.{server_nodeN}.hostname** accordingly as per your VM information.
 
     * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file.
 
