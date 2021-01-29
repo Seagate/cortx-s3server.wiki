@@ -44,108 +44,44 @@
     > Example config file:
     >
     `{
-  "haproxy": {
-    "backend": {
-      "s3authserver": {
-        "ssl_enabled": false
-      },
-      "s3server": {
-        "ssl_enabled": false
-      }
-    },
-    "frontend": {
-      "s3authserver": {
-        "ssl_enabled": true
-      },
-      "s3server": {
-        "ssl_enabled": true
-      }
-    },
-    "nbproc": 12
-  },
   "openldap": {
     "root": {
       "user": "admin",
-      "secret": "gAAAAABgDlLHF9PDux-QXGqhODj_FHlQYxDGBQiQhkvKvnCMpok9VcmOotG41pPrGDNPt7a2MHITnSQHhhA58j4LrayOgKVVpQ=="
+      "secret": "gAAAAABgEkdW341Gf2PvQ_N27_bS-v4fFhbslRWewdoKC8SYaHrOAlh1VZTMQ-lZ6HrGTCMVToO_374HsrwAbg9P5uBs3PRjig=="
     },
     "sgiam": {
       "user": "sgiamadmin",
-      "secret": "gAAAAABgDlKiFZ9HTnmufHXq0aTxv1NJV23M8el4eAwMjo6Ke4VLCMvo7-dJ0tbEUnB6vLX77vB1HJQXkHCUjC36n8Bc4TMHsg=="
+      "secret": "gAAAAABgEkZoZUIkJQFQdiFO5bvpZjVivkyHBmpQtzM0HvU1wld8pzv8_Sy6bHhjcyIHPHEIaZyy89hhanNnE_oRgLe64OkQ7Q=="
     }
   },
   "cluster": {
     "env_type": "VM",
     "cluster_id": "123e4567-e89b-12d3-a456-426614174000",
     "cluster_ip": "127.0.0.1",
-    "dns_servers": [
-      "8.8.8.8"
-    ],
+    "dns_servers": [ "8.8.8.8" ],
     "mgmt_vip": "127.0.0.1",
     "server_nodes": {
-      "7c4fd75dfedd7662e6a39b0a53274922": "srvnode_1"
+      "7c4fd75dfedd7662e6a39b0a53274928": "srvnode_1"
     },
-    "storage_sets": {
-      "storageset_1": [
-        "srvnode_1", "srvnode_2", "srvnode_3"
-      ],
-      "storageset_2": [
-        "srvnode_4", "srvnode_5", "srvnode_6"
-      ]
-    },
-    "search_domains": [
-      "seagate.com"
-    ],
     "srvnode_1": {
-      "roles": [
-        "primary",
-        "openldap_master"
-      ],
       "s3_instances": "11",
-      "site_id": "DC01",
-      "rack_id": "RC01",
-      "node_id": "SN01",
-      "storage_set_id": "ST01",
-      "machine_id": "7c4fd75dfedd7662e6a39b0a53274922",
-      "bmc": {
-        "ip": "127.0.0.1",
-        "secret": "gAAAAABf_olR3fuoopQX3EnCduAjWchcVSRKp19eXI8D817Y0U8jq4ai4EE_7EpR9kwdwaFVe3vf-lPVgsHy5Uf7-ZdDO1CQmA==",
-        "user": "root"
-      },
-      "hostname": "ssc-vm-2135.colo.seagate.com",
+      "machine_id": "7c4fd75dfedd7662e6a39b0a53274928",
+      "hostname": "ssc-vm-2186.colo.seagate.com",
       "network": {
         "data": {
           "gateway": "255.255.255.0",
           "interfaces": [
-            "eth1",
-            "eth2"
+            "eth1", "eth2"
           ],
           "netmask": "255.255.255.0",
           "public_ip": "127.0.0.1",
-          "private_ip": "192.168.50.246",
+          "private_ip": "192.168.51.43",
           "roaming_ip": "127.0.0.1"
-        },
-        "mgmt": {
-          "gateway": "127.0.0.1",
-          "interfaces": [
-            "eth0"
-          ],
-          "netmask": "255.255.255.0",
-          "public_ip": "127.0.0.1"
         }
-      },
-      "storage": {
-        "enclosure_id": "enclosure_1",
-        "data_devices": [
-          "/dev/sde"
-        ],
-        "metadata_devices": [
-          "/dev/sdd"
-        ]
       }
     }
   }
-}
-`
+}`
     >
     >
     * Replace correct values of **cluster.network.data.private_ip, cluster.server_nodes, cluster.{server_nodeN}.s3_instances** and **cluster.{server_nodeN}.hostname** accordingly as per your VM information.
