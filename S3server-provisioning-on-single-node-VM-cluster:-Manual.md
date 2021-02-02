@@ -127,7 +127,7 @@
     * Start lnet service
         > $service lnet start   
 5. Create CDF file: /tmp/singlenode.yaml
-    > https://seagatetechnology-my.sharepoint.com/:u:/r/personal/amit_kumar_seagate_com/Documents/s3server/singlenode.yaml?csf=1&web=1&e=ZxvtSR
+    > https://seagatetechnology.sharepoint.com/:u:/r/sites/gteamdrv1/tdrive1224/Shared%20Documents/Components/S3/mini-provisioning/singlenode.yaml?csf=1&web=1&e=bwNpy8
 6. bootstrap hctl
     > 
     > $hctl bootstrap --mkfs /tmp/singlenode.yaml
