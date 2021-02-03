@@ -25,7 +25,7 @@
 3. cluster>server_nodes
 4. cluster>{server_node}>hostname
 5. cluster>{server_node}>network>data>public_ip
-6. cluster>{server_node}>network>data>provate_ip
+6. cluster>{server_node}>network>data>private_ip
 7. cluster>{server_node}>s3_instances
 8. openldap>root>secret
 9. openldap>sgiam>secret
