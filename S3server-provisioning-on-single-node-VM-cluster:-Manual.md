@@ -144,7 +144,7 @@
     >
     > $systemctl start s3backgroundproducer
     >
-    > systemctl start s3backgroundconsumer
+    > $systemctl start s3backgroundconsumer
     >
 10. Add below entries in /etc/hosts file of the client node
     > iam.seagate.com
