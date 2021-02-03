@@ -143,6 +143,7 @@
 9. Start s3background services
     >
     > $systemctl start s3backgroundproducer
+    >
     > systemctl start s3backgroundconsumer
     >
 10. Add below entries in /etc/hosts file of the client node
