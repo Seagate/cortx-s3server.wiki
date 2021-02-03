@@ -140,13 +140,18 @@
     >
     > $ systemctl restart s3authserver.service
     >
-9. Add below entries in /etc/hosts file of the client node
+9. Start s3background services
+    >
+    > $systemctl start s3backgroundproducer
+    > systemctl start s3backgroundconsumer
+    >
+10. Add below entries in /etc/hosts file of the client node
     > iam.seagate.com
     > s3.seagate.com
     * Sample entry in /etc/hosts:
     > 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 iam.seagate.com s3.seagate.com
     >
-10. To install s3iamcli:
+11. To install s3iamcli:
     >
     > $ yum install --nogpgcheck cortx-s3iamcli
     >
@@ -155,8 +160,10 @@
 
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
+    >
     > In case of configuration failure or re-configuration, cleanup the configurations by running - /opt/seagate/cortx/s3/reset/clean_open_ldap_by_s3.sh.
     >
     > Install openldap server and client -> $yum install openldap-servers openldap-clients
     >
     > Follow the "S3server Mini Provisioning" section again.
+    >
