@@ -88,11 +88,11 @@
 
     * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
     > 
-    > $s3cipher generate_key --const_key openldap
+    > $s3cipher --generate_key --const_key openldap
     >
-    > $s3cipher encrypt --data 'IAM password of your choice' --key 'key received from above command'
+    > $s3cipher --encrypt --data 'IAM password of your choice' --key 'key received from above command'
     >
-    > $s3cipher encrypt --data 'rootdn password of your choice' --key 'key received from above command'
+    > $s3cipher --encrypt --data 'rootdn password of your choice' --key 'key received from above command'
 
 # S3server Mini Provisioning 
 ### S3:Post_Install
