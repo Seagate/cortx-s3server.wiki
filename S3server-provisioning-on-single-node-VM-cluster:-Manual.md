@@ -21,7 +21,6 @@
 
 ## Confstore keys accessed by s3server provisioning
 1. cluster>cluster_id
-2. cluster>env_type
 3. cluster>server_nodes
 4. cluster>{server_node}>hostname
 5. cluster>{server_node}>network>data>public_ip
@@ -55,7 +54,6 @@
     }
   },
   "cluster": {
-    "env_type": "VM",
     "cluster_id": "123e4567-e89b-12d3-a456-426614174000",
     "cluster_ip": "127.0.0.1",
     "dns_servers": [ "8.8.8.8" ],
