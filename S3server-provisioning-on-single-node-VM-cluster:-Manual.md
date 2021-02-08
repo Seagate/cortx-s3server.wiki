@@ -1,6 +1,8 @@
 # Pre-Requisites:
 1. cortx-py-utils
     > - [Install Steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)
+    Install toml and cryptography
+    > $pip3 install cryptography toml
 2. Rabbitmq-server:
     > $yum localinstall https://bintray.com/rabbitmq-erlang/rpm/download_file?file_path=erlang%2F23%2Fel%2F7%2Fx86_64%2Ferlang-23.1.5-1.el7.x86_64.rpm
     >
