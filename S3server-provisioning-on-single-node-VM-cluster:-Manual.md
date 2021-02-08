@@ -17,7 +17,9 @@
     > $yum install haproxy
 4. Install openldap server and client
     > $yum install openldap-servers openldap-clients
-5. Install and configure Kafka (Will be required after cortx-message-bus integration)
+5. Install and configure Kafka 
+    > $sh scripts/kafka/install-kafka.sh -c 1 -i $hostname
+    > $sh scripts/kafka/create-topic.sh -c 1 -i $hostname
 
 ## Confstore keys accessed by s3server provisioning
 1. cluster>cluster_id
