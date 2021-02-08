@@ -19,6 +19,7 @@
     > $yum install openldap-servers openldap-clients
 5. Install and configure Kafka 
     > $sh scripts/kafka/install-kafka.sh -c 1 -i $hostname
+    >
     > $sh scripts/kafka/create-topic.sh -c 1 -i $hostname
 
 ## Confstore keys accessed by s3server provisioning
