@@ -162,7 +162,10 @@
     >
     > iamadmin password would be the one which we set above in confstore config file (in decrypted format)
     >
-
+12. If you want to use SSL, please copy [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/s3clients/files/ca.crt) file to /etc/ssl/stx-s3-clients/s3/ on the VM.
+    >
+    > Add the path to ca.crt file in s3-clients config files, like aws (/root/.aws/config), s3iamcli(/root/.sgs3iamcli/config.yaml) etc.
+    >
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
     >
