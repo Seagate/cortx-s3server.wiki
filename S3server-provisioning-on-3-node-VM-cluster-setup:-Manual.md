@@ -20,11 +20,11 @@
        > $systemctl start rabbitmq-server
        >
        > $systemctl enable rabbitmq-server
-   3. Install haproxy
+   3. haproxy
        > $yum install haproxy
-   4. Install openldap server and client
+   4. openldap
        > $yum install openldap-servers openldap-clients
-   5. Install and configure Kafka 
+   5. Kafka 
        > $sh scripts/kafka/install-kafka.sh -c 1 -i $hostname
        >
        > $sh scripts/kafka/create-topic.sh -c 1 -i $hos
