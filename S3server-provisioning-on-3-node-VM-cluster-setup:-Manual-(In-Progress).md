@@ -1,12 +1,50 @@
 # Pre-Requisites
-* Follow **Pre-Requisites** section from [S3server provisioning on single node VM cluster: Manual](https://github.com/Seagate/cortx-s3server/wiki/S3server-provisioning-on-single-node-VM-cluster:-Manual) on all the 3 nodes.
-* Follow **Install cortx-s3server and cortx-motr packages** section from [S3server provisioning on single node VM cluster: Manual](https://github.com/Seagate/cortx-s3server/wiki/S3server-provisioning-on-single-node-VM-cluster:-Manual) on all the 3 nodes
-
-# Provisioning
-* Follow **S3server Mini Provisioning** section from [S3server provisioning on single node VM cluster: Manual](https://github.com/Seagate/cortx-s3server/wiki/S3server-provisioning-on-single-node-VM-cluster:-Manual) on all the 3 nodes.
-
-### Sample confstore config file (JSON):
-`{
+* Install the following packages on all the 3 nodes
+   1. cortx-py-utils
+       >
+       > - [Install Steps](https://github.com/Seagate/cortx-utils/tree/main/py-utils)  
+       > 
+       > - Install toml and cryptography
+       >   
+              `$pip3 install cryptography toml`
+       
+   2. Rabbitmq-server:
+       > $yum localinstall https://bintray.com/rabbitmq-erlang/rpm/download_file?file_path=erlang%2F23%2Fel%2F7%2Fx86_64%2Ferlang-23.1.5-1.el7.x86_64.rpm
+       >
+       > $curl -s https://packagecloud.io/install/repositories/rabbitmq/rabbitmq-server/script.rpm.sh | sudo bash
+       >
+       > $yum install rabbitmq-server
+       >
+       > add host entry in the /etc/hosts file
+       >
+       > $systemctl start rabbitmq-server
+       >
+       > $systemctl enable rabbitmq-server
+   3. Install haproxy
+       > $yum install haproxy
+   4. Install openldap server and client
+       > $yum install openldap-servers openldap-clients
+   5. Install and configure Kafka 
+       > $sh scripts/kafka/install-kafka.sh -c 1 -i $hostname
+       >
+       > $sh scripts/kafka/create-topic.sh -c 1 -i $hos
+* Install **cortx-s3server** and **cortx-motr** packages on all the 3 nodes
+   1. Add S3 server dependencies repository
+       > $yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
+   2. Create custom build with all components with main branch using link: http://eos-jenkins.colo.seagate.com/job/GitHub-custom-ci-builds/job/centos-7.8/job/cortx-custom-ci/
+   3. Once the custom build gets created, add the luster and CORTX repos using the build-id
+       > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-N/3rd_party/lustre/custom/tcp/
+       > 
+       > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-N/cortx_iso/
+       >
+   4. Install MOTR and S3 Server
+       >
+       > $yum install -y --nogpgcheck cortx-motr cortx-s3server
+       >
+   5. Create a JSON configuration file, which will act as py-utils:confstore back-end, on all the 3-nodes.
+       > Example config file:
+       >
+       `{
   "openldap": {
     "root": {
       "user": "admin",
@@ -81,6 +119,30 @@
     }
   }
 }`
+       >
+       >
+       * Replace correct values of **cluster.network.data.private_ip, cluster.network.data.public_ip, cluster.server_nodes, cluster.srvnode_n.s3_instances** and **cluster.srvnode_n.hostname** accordingly as per your VM information, in the above json config file, on all the 3 nodes.
+
+       * "openldap>admin>secret" and "openldap>sgiam>secret" above are created using below commands, and added to above confstore config file.
+
+       * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
+       > 
+       > 1. $s3cipher generate_key --const_key openldap
+       >
+       > 2. $s3cipher encrypt --data 'IAM password of your choice' --key 'key received from generate_key command'
+       >
+       > 3. $s3cipher encrypt --data 'rootdn password of your choice' --key 'key received from generate_key command'
+   6. If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the nodes
+   7. If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
+
+# Provisioning
+* Follow below steps on all the 3 nodes
+### S3:Post_Install
+    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/confstore.json"
+### S3:Config
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/confstore.json"
+### S3:init
+    $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/confstore.json"
 
 # Validation
 1. Install s3iamcli on all the 3 nodes
