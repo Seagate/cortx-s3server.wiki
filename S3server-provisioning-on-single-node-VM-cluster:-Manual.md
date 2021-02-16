@@ -89,7 +89,7 @@
     >
     * Replace correct values of **cluster.network.data.private_ip, cluster.network.data.public_ip, cluster.server_nodes, cluster.srvnode_1.s3_instances** and **cluster.srvnode_1.hostname** accordingly as per your VM information.
 
-    * "sgiampassword" and "rootdnpassword" above are created using below commands, and added to above confstore config file.
+    * "openldap>admin>secret" and "openldap>sgiam>secret" above are created using below commands, and added to above confstore config file.
 
     * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
     > 
@@ -99,7 +99,7 @@
     >
     > 3. $s3cipher encrypt --data 'rootdn password of your choice' --key 'key received from above command'
 6. If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
-7. If not exising, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
+7. If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 # S3server Mini Provisioning 
 ### S3:Post_Install
     $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/confstore.json"
