@@ -39,9 +39,9 @@
 1. Add S3 server dependencies repository
     > $yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
 2. Add repository for luster
-    > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/
+    > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/
 3. Add repository for CORTX
-    > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/release/centos-7.8.2003/custom-build-399/cortx_iso/
+    > $yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/
 4. Install MOTR and S3 Server
     > $yum install -y --nogpgcheck cortx-motr cortx-s3server
 5. Create a JSON configuration file, which will act as py-utils:confstore back-end.
