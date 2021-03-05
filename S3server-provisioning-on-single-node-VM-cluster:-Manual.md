@@ -101,7 +101,9 @@
     > 1.`const_key = s3cipher generate_key --const_key openldap`
     >
     > 2. `Encrypt the password as shown below. Provide your own password to --data. Here we have used ldap password as 'sgimaadmin'.`
+    >
     > `s3cipher encrypt --data sgiamadmin --key $const_key`
+    >
     
 6. If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 7. If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
