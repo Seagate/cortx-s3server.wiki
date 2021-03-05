@@ -161,7 +161,7 @@
     > iam.seagate.com
     > s3.seagate.com
     * Sample entry in /etc/hosts:
-    > \<public IP of Server node\>   localhost localhost.localdomain localhost4 localhost4.localdomain4 iam.seagate.com s3.seagate.com
+    > \<public IP of Server node\>  iam.seagate.com s3.seagate.com
     >
 11. To install s3iamcli:
     >
