@@ -30,7 +30,7 @@
     >
     >`$systemctl enable rabbitmq-server`
 4. haproxy
-    >`$yum install haproxy --nogpgcheck
+    >`$yum install haproxy --nogpgcheck`
 5. openldap server and client
     >`$yum install openldap-servers openldap-clients`
 6. Kafka (Future, needed when rabbit-mq dependency is removed)
