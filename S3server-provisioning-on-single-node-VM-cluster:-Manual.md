@@ -39,7 +39,7 @@
     >`$sh scripts/kafka/create-topic.sh -c 1 -i $hostname`
 7. S3 Server rpm
     >`$yum install -y --nogpgcheck cortx-s3server`
-8. JSON configuration file, which will act as py-utils:confstore back-end.
+8. JSON confstore configuration file, which will act as py-utils:confstore back-end.
     > Example config file:
     >
     `{
