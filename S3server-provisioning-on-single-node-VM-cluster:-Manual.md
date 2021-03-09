@@ -98,7 +98,7 @@
 
     * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
     > 
-    > 1.`const_key = s3cipher generate_key --const_key openldap`
+    > 1.`const_key=$(s3cipher generate_key --const_key openldap)`
     >
     > 2. `Encrypt the password as shown below. Provide your own password to --data. Here we have used ldap password as 'sgimaadmin'.`
     >
