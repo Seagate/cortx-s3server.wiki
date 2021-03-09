@@ -98,13 +98,15 @@
 
     * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
     > 
-    > 1.`const_key=$(s3cipher generate_key --const_key openldap)`
-    >
-    > 2. `Encrypt the password as shown below. Provide your own password to --data. Here we have used ldap password as 'ldapadmin'.`
-    >
-    > `s3cipher encrypt --data ldapadmin --key $const_key`
-    >
-    
+    * Generate cipher key
+        >
+        >`const_key=$(s3cipher generate_key --const_key openldap)`
+        >
+    * Encrypt the password as shown below, using the $const_key. Provide your own value to '--data' option. Below we have used value: 'ldapadmin'.
+        >
+        > `s3cipher encrypt --data 'ldapadmin' --key $const_key`
+        >
+    * Use the above encrypted password, in the confstore config file, for keys: **openldap>root>secret** and **openldap>sgiam>secret.**
 6. If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 7. If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 # S3server Mini Provisioning 
