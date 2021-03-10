@@ -62,7 +62,7 @@
       "7c4fd75dfedd7662e6a39b0a53274928": "srvnode_1"
     },
     "srvnode_1": {
-      "s3_instances": "11",
+      "s3_instances": "4",
       "machine_id": "7c4fd75dfedd7662e6a39b0a53274928",
       "hostname": "ssc-vm-2186.colo.seagate.com",
       "network": {
@@ -92,11 +92,16 @@
 
     >
     >
-    * Replace correct values of **cluster.network.data.private_ip, cluster.network.data.public_ip, cluster.server_nodes, cluster.srvnode_1.s3_instances** and **cluster.srvnode_1.hostname** accordingly as per your VM information.
+    * Replace correct values for following confstore config keys
+        1. cluster>network>data>private_ip   `(Give value as eth1 network interface IP)`
+        2. cluster>network>data>public_ip    `(Give value as eth0 network interface IP)`
+        3. cluster>server_nodes              `(Give value from '/etc/machine_id' file)`
+        4. cluster>srvnode_1>s3_instances    `(Give value as 4 for VM and 11 for HW)`
+        5. cluster>srvnode_1>hostname        `(Give value as FQDN of your VM)`
+        6. openldap>admin>secret             `(Use below s3cipher command usage)`
+        7. openldap>sgiam>secret             `(Use below s3cipher command usage)` 
 
-    * "openldap>admin>secret" and "openldap>sgiam>secret" above are created using below commands, and added to above confstore config file.
-
-    * Note: please make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.
+    * **Make sure to have same "cluster_id" value in /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml and above confstore config file.**
     > 
     * Generate cipher key
         >
@@ -107,6 +112,7 @@
         > `s3cipher encrypt --data 'ldapadmin' --key $const_key`
         >
     * Use the above encrypted password, in the confstore config file, for keys: **openldap>root>secret** and **openldap>sgiam>secret.**
+
 6. If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 7. If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 # S3server Mini Provisioning 
@@ -139,8 +145,8 @@
         > options lnet networks=tcp(eth0) config_on_load=1
     * Start lnet service
         >`$service lnet start`
-5. Create CDF file: /tmp/singlenode.yaml
-    > https://seagatetechnology.sharepoint.com/:u:/r/sites/gteamdrv1/tdrive1224/Shared%20Documents/Components/S3/mini-provisioning/singlenode.yaml?csf=1&web=1&e=bwNpy8
+5. Create CDF file: /tmp/singlenode.yaml as below
+    https://seagatetechnology.sharepoint.com/:u:/r/sites/gteamdrv1/tdrive1224/Shared%20Documents/Components/S3/mini-provisioning/singlenode.yaml?csf=1&web=1&e=bwNpy8
 6. bootstrap hctl
     > 
     >`$hctl bootstrap --mkfs /tmp/singlenode.yaml`
