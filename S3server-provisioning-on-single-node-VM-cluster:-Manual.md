@@ -147,6 +147,7 @@
         >`$service lnet start`
 5. Create CDF file: /tmp/singlenode.yaml as below
     https://seagatetechnology.sharepoint.com/:u:/r/sites/gteamdrv1/tdrive1224/Shared%20Documents/Components/S3/mini-provisioning/singlenode.yaml?csf=1&web=1&e=bwNpy8
+    * Note: please mention confstore config file's 's3_instances' value for 'm0_clients:s3' in above CDF file
 6. bootstrap hctl
     > 
     >`$hctl bootstrap --mkfs /tmp/singlenode.yaml`
