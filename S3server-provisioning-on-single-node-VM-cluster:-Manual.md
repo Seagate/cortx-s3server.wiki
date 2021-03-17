@@ -71,14 +71,23 @@
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 
 # S3server Mini Provisioning 
+(IOs will work after post_install, config, prepare and init steps. Test, cleanup and reset steps are disruptive and will cleanup the system)
 ### S3:Post_Install
     $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/confstore.json"
+### S3:Prepare
+    $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "json:///path/to/confstore.json"
 ### S3:Config
     $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/confstore.json"
-### S3:init
+### S3:Init
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/confstore.json"
+### S3:Test
+    $/opt/seagate/cortx/s3/bin/s3_setup test --config "json:///path/to/confstore.json"
+### S3:Reset
+    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "json:///path/to/confstore.json"
+### S3:Cleanup
+    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "json:///path/to/confstore.json"
 
-# Start s3server and motr for I/O
+# Start s3server and motr for I/O 
 1. Install Hare
     >
     >`$yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo`
