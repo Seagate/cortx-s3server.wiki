@@ -3,15 +3,15 @@
     >
     >`curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`
     >
-2. cortx-py-utils
-    >
-    >`$yum install cortx-py-utils --nogpgcheck -y`
-    >
-3. Add below repositories on the test VM (Generate your own [jenkins custom build](http://eos-jenkins.colo.seagate.com/job/GitHub-custom-ci-builds/job/centos-7.8/job/cortx-custom-ci/)) using 'main' branch of all components 
+2. Add below repositories on the test VM (Generate your own [jenkins custom build](http://eos-jenkins.colo.seagate.com/job/GitHub-custom-ci-builds/job/centos-7.8/job/cortx-custom-ci/)) using 'main' branch of all components 
     1. lustre (for cortx-motr)
       >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/`
     2. cortx iso
       >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/` 
+3. cortx-py-utils
+    >
+    >`$yum install cortx-py-utils --nogpgcheck -y`
+    >
 4. S3 Server rpm
     >`$yum install -y --nogpgcheck cortx-s3server`
 8. JSON confstore configuration file, which will act as py-utils:confstore back-end.
