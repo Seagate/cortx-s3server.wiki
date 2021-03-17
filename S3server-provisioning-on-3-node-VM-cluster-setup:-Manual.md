@@ -1,13 +1,13 @@
 # Pre-Requisites
 1. Install 3rd part packages on all the 3 nodes
     >`curl -s http://cortx-storage.colo.seagate.com/releases/cortx/third-party-deps/rpm/install-cortx-prereq.sh | bash`   
-2. Install cortx-py-utils on all the 3 nodes
-   >`$yum install cortx-py-utils --nogpgcheck -y`
-3. Add below repositories on all the 3 VMs (Generate your own [jenkins custom build](http://eos-jenkins.colo.seagate.com/job/GitHub-custom-ci-builds/job/centos-7.8/job/cortx-custom-ci/)) using 'main' branch of all components
+2. Add below repositories on all the 3 VMs (Generate your own [jenkins custom build](http://eos-jenkins.colo.seagate.com/job/GitHub-custom-ci-builds/job/centos-7.8/job/cortx-custom-ci/)) using 'main' branch of all components
    1. lustre (for cortx-motr)
        >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/`
    2. cortx iso
        >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/`
+3. Install cortx-py-utils on all the 3 nodes
+   >`$yum install cortx-py-utils --nogpgcheck -y`
 4. Install S3 Server rpm on all the 3 nodes
    >`$yum install -y --nogpgcheck cortx-s3server`
 5. JSON confstore configuration file, which will act as py-utils:confstore back-end.
