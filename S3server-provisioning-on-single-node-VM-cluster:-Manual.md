@@ -60,19 +60,13 @@
 # S3server Mini Provisioning 
 (IOs will work after post_install, config, prepare and init steps. Test, cleanup and reset steps are disruptive and will cleanup the system)
 ### S3:Post_Install
-    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/post_install_confstore.json"
 ### S3:Prepare
-    $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "json:///path/to/prepare_confstore.json"
 ### S3:Config
-    $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/config_confstore.json"
 ### S3:Init
-    $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/confstore.json"
-### S3:Test
-    $/opt/seagate/cortx/s3/bin/s3_setup test --config "json:///path/to/confstore.json"
-### S3:Reset
-    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "json:///path/to/confstore.json"
-### S3:Cleanup
-    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "json:///path/to/confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/init_confstore.json"
 
 # Start s3server and motr for I/O 
 1. Install Hare
@@ -133,6 +127,15 @@
     >
     > Add the path to ca.crt file in s3-clients config files, like aws (/root/.aws/config), s3iamcli(/root/.sgs3iamcli/config.yaml) etc.
     >
+
+# Optional Mini-Provisioning steps
+### S3:Test
+    $/opt/seagate/cortx/s3/bin/s3_setup test --config "json:///path/to/test_confstore.json" --plan "test_plan"
+### S3:Reset
+    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "json:///path/to/reset_confstore.json"
+### S3:Cleanup
+    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "json:///path/to/cleanup_confstore.json"
+
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
     >
