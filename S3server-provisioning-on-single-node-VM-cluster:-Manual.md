@@ -54,19 +54,6 @@
         >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>cluster_id=3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"` 
      10. Validate that all keys are set, by opening and reading the confstore config file: `s3confstore`
 
-### Confstore keys accessed by s3server provisioning
-1. server_node>{machine-id}>cluster_id
-2. cluster>{cluster-id}>site>storage_set_count
-3. cluster>{cluster-id}>storage_set[N]>server_nodes
-4. server_node>{machine-id}>hostname
-5. server_node>{machine-id}>network>data>public_fqdn
-6. server_node>{machine-id}>network>data>private_fqdn
-7. server_node>{machine-id}>s3_instances
-8. cortx>software>openldap>root>user
-9. cortx>software>openldap>root>secret
-10. cortx>software>openldap>sgiam>user
-11. cortx>software>openldap>sgiam>secret
-
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 
