@@ -98,8 +98,9 @@
     > Add the path to ca.crt file in s3-clients config files, like aws (/root/.aws/config), s3iamcli(/root/.sgs3iamcli/config.yaml) etc.
     >
 
-# Optional Mini-Provisioning steps
+# Optional Test and Teardown (Mini-Provisioning) steps
 ### S3:Test
+* Install test RPM if not already installed
     $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample" --plan "test_plan"
 ### S3:Reset
     $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
