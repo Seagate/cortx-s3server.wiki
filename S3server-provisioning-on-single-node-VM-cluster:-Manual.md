@@ -22,6 +22,8 @@
     5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample`
     * Replace 'TMPL_MACHINE_ID' with machine-id of the VM in each of the above confstore files
     * Replace 'TMPL_HOSTNAME' with the hostname of the VM in each of the above confstore files
+    * Set **'srvnode-1.data.public'** to localhost in `/etc/hosts` file
+    * Set **'srvnode-1.data.private'** to eth1 IP in `/etc/hosts` file
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
