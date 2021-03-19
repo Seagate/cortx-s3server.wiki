@@ -8,64 +8,33 @@
       >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/`
     2. cortx iso
       >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/` 
-3. cortx-py-utils
-    >
-    >`$yum install cortx-py-utils --nogpgcheck -y`
-    >
-4. S3 Server rpm
+3. S3 Server rpm
     >`$yum install -y --nogpgcheck cortx-s3server`
-8. JSON confstore configuration file, which will act as py-utils:confstore back-end.
-    * Use below commands to generate the values, to be put in confstore file
-    >
-    1. Get machine-id of the VM
-        >`$cat /etc/machine-id`
-    2. Get _cluster-id_ from file: `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`
-    3. Generate cipher key using s3cipher cmdline
-        >`$s3cipher generate_key --const_key openldap`
-    4. Generate encrypted ldap password for admin user. We have used password (_--data_) as _'seagate'_ below, you can use password of your choice.
-       Use output of **step iii** above, as value for option '--key'. 
-        >`s3cipher encrypt --data 'seagate' --key 'BC8_-doSFvjY-XOgJk7vvAuJeSwOFbeDokenTJlMp2o='`
-    5. Generate encrypted ldap password for sgiamadmin user. We have used password(_--data_) as _'ldapadmin'_ below, you can use password of your choice.
-       Use output of **step iii** above, as value for option '--key'.
-        >`s3cipher encrypt --data 'ldapadmin' --key 'BC8_-doSFvjY-XOgJk7vvAuJeSwOFbeDokenTJlMp2o='`
-    * Use `conf` cmdline to generate confstore config file: `s3confstore` as below
-    >
-    1. Set openldap user: admin and secret key, generated above at **step iv**
-        >`conf "json:///root/s3confstore" set "cortx>software>openldap>root>user=admin"`
-        >
-        >`conf "json:///root/s3confstore" set "cortx>software>openldap>root>secret=gAAAAABgT0YrbmmaIBHQLrPH5X0GEGUhWOcl2XFPZDqy_xmIuGCSpANJ7maP_cYSjRTI1k-kv6U7Fg89A_M7JgtZfgeRuEmXnA=="`
-     2. Set openldap user: sgiamadmin and its secret key, generated above at **step v**
-        >`conf "json:///root/s3confstore" set "cortx>software>openldap>sgiam>user=sgiamadmin"`
-        >
-        >`conf "json:///root/s3confstore" set "cortx>software>openldap>sgiam>secret=gAAAAABgT0YfdNeObNWEGwfJ-x3wFWmPuna5mQssaYnkJ4FDmthpOFjfjfS7s75lM9RRnYMmlmauQYYnaMMbSfQmgeKidez70Q=="`
-     3. Set storage set count. `3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6` is the cluster_id in below command
-        >`conf "json:///root/s3confstore" set "cluster>3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6>site>storage_set_count=1"` 
-     4. Set machine-id of node in the storage-set
-        >`conf "json:///root/s3confstore" set "cluster>3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6>storage_set[0]>server_nodes=['7c4fd75dfedd7662e6a39b0a53274922']"`
-     5. Set hostname
-        >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>hostname=ssc-vm-xxxx.colo.seagate.com"`
-     6. Set s3 instance count
-        >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>s3_instances=1"`
-     7. Set public_ip FQDN. Make sure to add the public_ip FQDN in `/etc/hosts` file using localhost IP address
-        >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>network>data>public_fqdn=srvnode-1.data.public"`
-     8. Set private_ip FQDN. Make sure to add private_ip FQDN in `/etc/hosts` file, uisng IP address of eth1 interface
-        >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>network>data>private_fqdn=srvnode-1.data.private"` 
-     9. Set cluster-id
-        >`conf "json:///root/s3confstore" set "server_node>7c4fd75dfedd7662e6a39b0a53274922>cluster_id=3f670dd0-17cf-4ef3-9d8b-e1fb6a14c0f6"` 
-     10. Validate that all keys are set, by opening and reading the confstore config file: `s3confstore`
+4. Machine-ID of the VM
+    >`$cat /etc/machine-id`
+5. FQDN of the VM
+    >`$hostname`
+4. Update following s3server confstore template files, with machine-id and hostname
+    1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node.sample`
+    2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample`
+    3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample`
+    4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample`
+    5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample`
+    * Replace 'TMPL_MACHINE_ID' with machine-id of the VM in each of the above confstore files
+    * Replace 'TMPL_HOSTNAME' with the hostname of the VM in each of the above confstore files
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
 
 # S3server Mini Provisioning 
 ### S3:Post_Install
-    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "json:///path/to/post_install_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"
 ### S3:Prepare
-    $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "json:///path/to/prepare_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
-    $/opt/seagate/cortx/s3/bin/s3_setup config --config "json:///path/to/config_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node.sample"
 ### S3:Init
-    $/opt/seagate/cortx/s3/bin/s3_setup init --config "json:///path/to/init_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample"
 
 # Start s3server and motr for I/O 
 1. Install Hare
@@ -129,11 +98,11 @@
 
 # Optional Mini-Provisioning steps
 ### S3:Test
-    $/opt/seagate/cortx/s3/bin/s3_setup test --config "json:///path/to/test_confstore.json" --plan "test_plan"
+    $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample" --plan "test_plan"
 ### S3:Reset
-    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "json:///path/to/reset_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
 ### S3:Cleanup
-    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "json:///path/to/cleanup_confstore.json"
+    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
 
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
