@@ -14,14 +14,34 @@
     >`$cat /etc/machine-id`
 5. FQDN of the VM
     >`$hostname`
-4. Update following s3server confstore template files, with machine-id and hostname
-    1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node.sample`
-    2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample`
-    3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample`
-    4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample`
-    5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample`
-    * Replace 'TMPL_MACHINE_ID' with machine-id of the VM in each of the above confstore files
-    * Replace 'TMPL_HOSTNAME' with the hostname of the VM in each of the above confstore files
+6. Cluster-ID
+    >`$cat /opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`
+
+7. Openldap credentials
+    1. `$s3cipher generate_key --const_key 'cortx'`
+    2. `s3cipher encrypt --data "**any-string-of-your-choice**" --key '**output of 7(i) step**'`
+    3. `s3cipher encrypt --data "**any-string-of-your-choice**" --key '**output of 7(i) step**'`
+
+8. Update following s3server confstore template files (refer respective `*.sample` files for help)
+    1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node`
+        1. Replace TMPL_MACHINE_ID with machine-id of the VM (**step 4**)
+        2. Replace TMPL_CLUSTER_ID with cluster_id from **step 6**
+        3. Replace TMPL_HOSTNAME with FQDN of the VM
+        4. Replace TMPL_ROOT_SECRET_KEY with output of **step 7(ii)**
+        5. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+    2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node`
+        1. Replace TMPL_MACHINE_ID with machine-id of the VM (**step 4**)
+        2. Replace TMPL_CLUSTER_ID with cluster_id from **step 6**
+        3. Replace TMPL_HOSTNAME with FQDN of the VM
+        4. Replace TMPL_ROOT_SECRET_KEY with output of **step 7(ii)**
+        5. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+    3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
+        1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+    4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node`
+        1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+    5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
+        1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+
     * Set **'srvnode-1.data.public'** to localhost in `/etc/hosts` file
     * Set **'srvnode-1.data.private'** to eth1 IP in `/etc/hosts` file
 
@@ -34,9 +54,9 @@
 ### S3:Prepare
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
-    $/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node"
 ### S3:Init
-    $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
 
 # Start s3server and motr for I/O 
 1. Install Hare
@@ -103,11 +123,11 @@
 # Optional Test and Teardown (Mini-Provisioning) steps
 ### S3:Test
     1. Install test RPM if not already installed
-    2. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample" --plan "test_plan"
+    2. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node" --plan "test_plan"
 ### S3:Reset
-    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node"
 ### S3:Cleanup
-    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node"
 
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
