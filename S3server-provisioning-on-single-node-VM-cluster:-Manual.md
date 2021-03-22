@@ -89,9 +89,11 @@
     >
 11. To install s3iamcli:
     >
-    >`$yum install --nogpgcheck cortx-s3iamcli`
+    > $yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
     >
-    > iamadmin password would be the one which we set above in confstore config file (in decrypted format)
+    >$yum install --nogpgcheck cortx-s3iamcli
+    >
+    > iamadmin password would be 'ldapadmin'
     >
 12. If you want to use SSL, please copy [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/s3clients/files/ca.crt) file to /etc/ssl/stx-s3-clients/s3/ on the VM.
     >
