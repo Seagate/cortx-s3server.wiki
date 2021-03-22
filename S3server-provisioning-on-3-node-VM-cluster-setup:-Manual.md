@@ -11,13 +11,13 @@
 4. Machine-ID of all 3 VMs
    >`cat /etc/machine-id`
 5. FQDN of all 3 VMs
-   >`hostname`
+   >`$hostname`
 6. Cluster-ID
    >Note down cluster-id from file: `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`.
 7. Openldap credentials. Execute below commands on any of the 3 VMs
    1. `$s3cipher generate_key --const_key 'cortx'`
-   2. `s3cipher encrypt --data "**any-string1-of-your-choice**" --key '**output of 7(i) step**'`
-   3. `s3cipher encrypt --data "**any-string2-of-your-choice**" --key '**output of 7(i) step**'`
+   2. `$s3cipher encrypt --data "**any-string1-of-your-choice**" --key '**output of 7(i) step**'`
+   3. `$s3cipher encrypt --data "**any-string2-of-your-choice**" --key '**output of 7(i) step**'`
 8. Update following confstore config template files on all 3 VMs
    1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node`
        1. Replace TMPL_MACHINE_ID_1 with machine-id of VM-1. Similarly update TMPL_MACHINE_ID_2 and TMPL_MACHINE_ID_3 with respective machine-ids of other 2 VMs
