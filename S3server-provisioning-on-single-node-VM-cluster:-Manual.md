@@ -107,7 +107,7 @@
 ### S3:Reset
     $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
 ### S3:Cleanup
-    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample"
 
 # Troubleshooting
 1. Note s3_setup is not Idempotent as of now.
