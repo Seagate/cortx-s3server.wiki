@@ -12,18 +12,34 @@
    >`cat /etc/machine-id`
 5. FQDN of all 3 VMs
    >`hostname`
-6. Update following confstore config template files with machine-id and hostname on all 3 VMs
-   1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node.sample`
-   2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample`
-   3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample`
-   4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample`
-   5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample`
-   * Replace TMPL_MACHINE_ID_1, TMPL_MACHINE_ID_2 and TMPL_MACHINE_ID_3 with machine-id of the 3 VMs in `/opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node.sample`
-   * Replace TMPL_HOSTNAME_1, TMPL_HOSTNAME_2 and TMPL_HOSTNAME_3 with hostname of the 3 VMs in `/opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node.sample`
-   * For rest of the template files, replace TMPL_MACHINE_ID and TMPL_HOSTNAME with respective hoatname and machine-id of the VM.
-   * Set srvnode-1.data.public as `localhost` and srvnode-1.data.private as eth1 IP address in `/etc/hosts` file of VM-1
-   * Set srvnode-2.data.public as `localhost` and srvnode-2.data.private as eth1 IP address in `/etc/hosts` file of VM-2
-   * Set srvnode-3.data.public as `localhost` and srvnode-3.data.private as eth1 IP address in `/etc/hosts` file of VM-3
+6. Cluster-ID
+   >Note down cluster-id from file: `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`.
+7. Openldap credentials. Execute below commands on any of the 3 VMs
+   1. `$s3cipher generate_key --const_key 'cortx'`
+   2. `s3cipher encrypt --data "**any-string1-of-your-choice**" --key '**output of 7(i) step**'`
+   3. s3cipher encrypt --data "**any-string2-of-your-choice**" --key '**output of 7(i) step**'
+8. Update following confstore config template files on all 3 VMs
+   1. `/opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node`
+       1. Replace TMPL_MACHINE_ID_1 with machine-id of VM-1. Similarly update TMPL_MACHINE_ID_2 and TMPL_MACHINE_ID_3 with respective machine-ids of other 2 VMs
+       2. Replace TMPL_CLUSTER_ID with cluster-ID from **step 6**
+       3. Replace TMPL_HOSTNAME_1 with FQDN of VM-1. Similarly update TMPL_HOSTNAME_2 and TMPL_HOSTNAME_2 with respective FQDNs of other 2 VMs.
+       4. Replace TMPL_ROOT_SECRET_KEY with output of step 7(ii)
+       5. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node`
+       1. Replace TMPL_MACHINE_ID_1 with machine-id of VM-1. Similarly update TMPL_MACHINE_ID_2 and TMPL_MACHINE_ID_3 with respective machine-ids of other 2 VMs
+       2. Replace TMPL_CLUSTER_ID with cluster-ID from **step 6**
+       3. Replace TMPL_HOSTNAME_1 with FQDN of VM-1. Similarly update TMPL_HOSTNAME_2 and TMPL_HOSTNAME_2 with respective FQDNs of other 2 VMs.
+       4. Replace TMPL_ROOT_SECRET_KEY with output of step 7(ii)
+       5. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
+       1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node`
+       1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
+       1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   * Set **srvnode-1.data.public** as `localhost` and **srvnode-1.data.private** as **eth1** IP address in `/etc/hosts` file of VM-1
+   * Set **srvnode-2.data.public** as `localhost` and **srvnode-2.data.private** as **eth1** IP address in `/etc/hosts` file of VM-2
+   * Set **srvnode-3.data.public** as `localhost` and **srvnode-3.data.private** as **eth1 IP** address in `/etc/hosts` file of VM-3
 
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
@@ -35,7 +51,7 @@
 ### S3:Prepare
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
-    $/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node.sample"
+    $/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"
 ### S3:Init
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample"
 
@@ -59,9 +75,9 @@
 # Optional Test and Teardown (Mini-Provisioning) steps (To be run all 3 nodes)
 ### S3:Test
    1. Install test RPM if not already installed
-   2. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node.sample" --plan "test_plan"
+   2. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node" --plan "test_plan"
 ### S3:Reset
-   >$/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node.sample"
+   >$/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node"
 ### S3:Cleanup
-   >$/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node.sample"
+   >$/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node"
    
