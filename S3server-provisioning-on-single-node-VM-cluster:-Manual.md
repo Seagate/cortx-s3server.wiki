@@ -47,7 +47,7 @@
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
-* To generate cortx-py-utils config json file refer wiki [cortx-py-utils-single-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning)
+* Generate cortx-py-utils config json file (/tmp/cortx-config-new) Refer wiki [cortx-py-utils-single-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning)
 
 # S3server Mini Provisioning
 ### S3:Post_Install
