@@ -45,19 +45,25 @@
 
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
+* Follow all the pre-requisite steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual#pre-requisites) on all 3 nodes
+* Generate cortx-py-utils config json file (/tmp/cortx-config-new) Refer wiki [cortx-py-utils-multi-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual#sample-json-file-representing-confstore-keys) on all 3 nodes.
 
 # S3server Mini Provisioning 
 * Follow below steps on all the 3 nodes
 ### S3:Post_Install
+    $/opt/seagate/cortx/utils/bin/utils_setup post_install --config "json:///tmp/cortx-config-new"
     $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"
 ### S3:Prepare
+    $/opt/seagate/cortx/utils/bin/utils_setup prepare --config "json:///tmp/cortx-config-new"
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
 * All 3rd party services are expected to be run before config stage as per [CORTX Components Mini Provisioning Deliverables](https://seagate-systems.atlassian.net/wiki/spaces/PRIVATECOR/pages/84803862/CORTX+Components+Mini+Provisioner+Deliverables) 
 * Use below script to run required 3rd party services
     >`$sh /opt/seagate/cortx/s3/bin/s3prov_start_services.sh haproxy slapd rabbitmq-server rsyslog sshd`
+* >`/opt/seagate/cortx/utils/bin/utils_setup config --config "json:///tmp/cortx-config-new"`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
 ### S3:Init
+    $/opt/seagate/cortx/utils/bin/utils_setup init --config "json:///tmp/cortx-config-new"
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node.sample"
 
 # Validation
