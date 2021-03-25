@@ -26,9 +26,9 @@
        4. Replace TMPL_ROOT_SECRET_KEY with output of step 7(ii)
        5. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
    2. `/opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node`
-       1. Replace TMPL_MACHINE_ID_1 with machine-id of VM-1. Similarly update TMPL_MACHINE_ID_2 and TMPL_MACHINE_ID_3 with respective machine-ids of other 2 VMs
+       1. Replace TMPL_MACHINE_ID with machine-id of the current VM.
        2. Replace TMPL_CLUSTER_ID with cluster-ID from **step 6**
-       3. Replace TMPL_HOSTNAME_1 with FQDN of VM-1. Similarly update TMPL_HOSTNAME_2 and TMPL_HOSTNAME_2 with respective FQDNs of other 2 VMs.
+       3. Replace TMPL_HOSTNAME with FQDN of current VM.
        4. Replace TMPL_ROOT_SECRET_KEY with output of step 7(ii)
        5. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
    3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
