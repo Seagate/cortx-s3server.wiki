@@ -9,11 +9,13 @@
 3. Install S3 Server rpm on all the 3 nodes
    >`$yum install -y --nogpgcheck cortx-s3server`
 4. Machine-ID of all 3 VMs
-   >`cat /etc/machine-id`
+   >`rm -f /etc/machine-id && systemd-machine-id-setup && cat /etc/machine-id`
+   * This will ensure uniqueness of machine-id. else just 'cat' is sufficient  
 5. FQDN of all 3 VMs
    >`$hostname`
 6. Cluster-ID
    >Note down cluster-id from file: `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`.
+   * uniqueness of FQDN is assumed
 7. Openldap credentials. Execute below commands on any of the 3 VMs
    1. `$s3cipher generate_key --const_key 'cortx'`
    2. `$s3cipher encrypt --data "**any-string1-of-your-choice**" --key '**output of 7(i) step**'`
