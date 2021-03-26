@@ -139,11 +139,8 @@
     $/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node"
 
 # Troubleshooting
-1. Note s3_setup is not Idempotent as of now.
-    >
-    > In case of configuration failure or re-configuration, cleanup the configurations by running - /opt/seagate/cortx/s3/reset/clean_open_ldap_by_s3.sh.
-    >
-    > Install openldap server and client -> $yum install openldap-servers openldap-clients
-    >
-    > Follow the "S3server Mini Provisioning" section again.
-    >
+1. Note s3_setup is not Idempotent as of now. In case of configuration failure or re-configuration, Perform following steps:
+    1. Run S3:Reset step
+    2. Run S3:Cleanup step
+    3. copy [clean_openldap script](https://github.com/Seagate/cortx-s3server/blob/main/scripts/provisioning/clean_openldap.sh) to the VM, and execute it.
+    4. Repeat all steps of the s3server mini-provisioning, starting from `post_install`, till `init`
