@@ -42,8 +42,8 @@
     5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
         1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
 
-    * Set **'srvnode-1.data.public'** to localhost in `/etc/hosts` file
-    * Set **'srvnode-1.data.private'** to eth1 IP in `/etc/hosts` file
+    * Add/set **'srvnode-1.data.public'** to entry containing 'localhost/127.0.0.1' in `/etc/hosts` file
+    * Add/set **'srvnode-1.data.private'** to entry containing 'private IP' in `/etc/hosts` file
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem)
