@@ -39,9 +39,9 @@
        1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
    5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
        1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
-   * Set **srvnode-1.data.public** as `localhost` and **srvnode-1.data.private** as **eth1** IP address in `/etc/hosts` file of VM-1
-   * Set **srvnode-2.data.public** as `localhost` and **srvnode-2.data.private** as **eth1** IP address in `/etc/hosts` file of VM-2
-   * Set **srvnode-3.data.public** as `localhost` and **srvnode-3.data.private** as **eth1 IP** address in `/etc/hosts` file of VM-3
+   * Add/Set **srvnode-1.data.public** as `localhost` and **srvnode-1.data.private** as **eth1** IP address in `/etc/hosts` file of VM-1
+   * Add/Set **srvnode-2.data.public** as `localhost` and **srvnode-2.data.private** as **eth1** IP address in `/etc/hosts` file of VM-2
+   * Add/Set **srvnode-3.data.public** as `localhost` and **srvnode-3.data.private** as **eth1 IP** address in `/etc/hosts` file of VM-3
 
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
