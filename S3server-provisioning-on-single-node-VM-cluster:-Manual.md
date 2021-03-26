@@ -42,7 +42,7 @@
     5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
         1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
 
-    * Add/set **'srvnode-1.data.public'** to entry containing 'localhost/127.0.0.1' in `/etc/hosts` file
+    * Add/set **'srvnode-1.data.public'** to entry containing 'Public IP' in `/etc/hosts` file
     * Add/set **'srvnode-1.data.private'** to entry containing 'private IP' in `/etc/hosts` file
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
