@@ -8,9 +8,7 @@
        >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/`
 3. Install S3 Server rpm on all the 3 nodes
    >`$yum install -y --nogpgcheck cortx-s3server`
-4. Machine-ID of all 3 VMs
-   >`rm -f /etc/machine-id && systemd-machine-id-setup && cat /etc/machine-id`
-   * This will ensure uniqueness of machine-id. else just 'cat' is sufficient  
+4. [Machine-ID of all 3 VMs](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes)
 5. FQDN of all 3 VMs
    >`$hostname`
 6. Cluster-ID
@@ -47,41 +45,36 @@
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
 * Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual#pre-requisites) on all 3 nodes
 * Generate cortx-py-utils config json file (/tmp/cortx-config-new) Refer wiki [cortx-py-utils-multi-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual#sample-json-file-representing-confstore-keys) on all 3 nodes.
+* Make sure [cortx-motr](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.) 'Pre-requisites' conditions are satisfied.
+* For I/O, we need to perform below steps w.r.t cortx-motr mini-provisioning
+    1. Create password-less login between all the nodes
+    2. [Install cortx-motr and hare](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#install-dependent-rpm-cortx-motr-and-cortx-hare---run-this-on-all-nodes)
+    3. [Confstore config file for cortx-motr mini-provisioning](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-confstor-json-rootprovisioner_clusterjson-with-below-config---run-this-only-on-primary-node)
 
 # S3server Mini Provisioning 
 * Follow below steps on all the 3 nodes
 ### S3:Post_Install
     $/opt/seagate/cortx/utils/bin/utils_setup post_install --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
     $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"
 ### S3:Prepare
     $/opt/seagate/cortx/utils/bin/utils_setup prepare --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///root/provisioner_cluster.json 
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
 * All 3rd party services are expected to be run before config stage as per [CORTX Components Mini Provisioning Deliverables](https://seagate-systems.atlassian.net/wiki/spaces/PRIVATECOR/pages/84803862/CORTX+Components+Mini+Provisioner+Deliverables) 
 * Use below script to run required 3rd party services
     >`$sh /opt/seagate/cortx/s3/bin/s3prov_start_services.sh haproxy slapd rabbitmq-server rsyslog sshd`
 * >`/opt/seagate/cortx/utils/bin/utils_setup config --config "json:///tmp/cortx-config-new"`
+* >`/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
 ### S3:Init
     $/opt/seagate/cortx/utils/bin/utils_setup init --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
 
-# Validation
-1. Install s3iamcli on all the 3 nodes
-    >
-    >$yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/s3server_uploads/
-    >
-    > $yum install cortx-s3iamcli --nogpgcheck -y
-    >
-2. Create s3 account on one of the 3 nodes
-    >
-    > $s3iamcli createaccount -n "my-acc" -e "my-email@gmail.com" --no-ssl
-    >
-3. From any of the remaining 2 nodes, list the account to validate if the ldap-replication is configured correctly or not
-    >
-    > $s3iamcli listaccounts --no-ssl
-    >
-4. the s3 account created at step 2 should be listed.
+# Start services for I/O 
+1. [Create CDF file](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-cdf-file)
 
 # Optional Test and Teardown (Mini-Provisioning) steps (To be run all 3 nodes)
 ### S3:Test
