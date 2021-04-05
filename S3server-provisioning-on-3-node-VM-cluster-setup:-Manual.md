@@ -63,8 +63,8 @@
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
 * All 3rd party services are expected to be run before config stage as per [CORTX Components Mini Provisioning Deliverables](https://seagate-systems.atlassian.net/wiki/spaces/PRIVATECOR/pages/84803862/CORTX+Components+Mini+Provisioner+Deliverables) 
-* Use below script to run required 3rd party services
-    >`$sh /opt/seagate/cortx/s3/bin/s3prov_start_services.sh haproxy slapd rabbitmq-server rsyslog sshd`
+* Use [s3prov_start_services.sh](https://github.com/Seagate/cortx-s3server/blob/main/scripts/s3prov_start_services.sh) to run required 3rd party services
+    >`sh ./s3prov_start_services.sh haproxy slapd rsyslog sshd``
 * >`/opt/seagate/cortx/utils/bin/utils_setup config --config "json:///tmp/cortx-config-new"`
 * >`/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
