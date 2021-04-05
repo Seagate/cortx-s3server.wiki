@@ -44,7 +44,6 @@
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
 * Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#pre-requisites) on all 3 nodes
-* Generate cortx-py-utils config json file (/tmp/cortx-config-new) Refer wiki [cortx-py-utils-multi-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-provisioning:-Manual#sample-json-file-representing-confstore-keys) on all 3 nodes.
 * Make sure [cortx-motr](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.) 'Pre-requisites' conditions are satisfied.
 * For I/O, we need to perform below steps w.r.t cortx-motr mini-provisioning
     1. Create password-less login between all the nodes
