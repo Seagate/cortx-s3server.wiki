@@ -54,11 +54,10 @@
 # S3server Mini Provisioning 
 * Follow below steps on all the 3 nodes
 ### S3:Post_Install
-    $/opt/seagate/cortx/utils/bin/utils_setup post_install --config "json:///tmp/cortx-config-new"
-    $/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json
-    $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"
+1. [utils_setup post_install](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#post-install-on-all-nodes)
+2. `$/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json`
+3. `$/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"`
 ### S3:Prepare
-    $/opt/seagate/cortx/utils/bin/utils_setup prepare --config "json:///tmp/cortx-config-new"
     $/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///root/provisioner_cluster.json 
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
@@ -69,8 +68,6 @@
 * >`/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
 ### S3:Init
-    $/opt/seagate/cortx/utils/bin/utils_setup init --config "json:///tmp/cortx-config-new"
-    $/opt/seagate/cortx/motr/bin/motr_setup init --config json:///root/provisioner_cluster.json
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
 
 # Start services for I/O 
