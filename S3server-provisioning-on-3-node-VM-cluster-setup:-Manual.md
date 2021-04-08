@@ -48,7 +48,7 @@
 * For I/O, we need to perform below steps w.r.t cortx-motr mini-provisioning
     1. Create password-less login between all the nodes
     2. [Install cortx-motr and hare](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#install-dependent-rpm-cortx-motr-and-cortx-hare---run-this-on-all-nodes)
-    3. [Confstore config file for cortx-motr mini-provisioning](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-confstor-json-rootprovisioner_clusterjson-with-below-config---run-this-only-on-primary-node)
+    3. [Confstore config file for cortx-motr mini-provisioning](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#modify-templates-with-the-below-changes-on-all-nodes)
 
 # S3server Mini Provisioning 
 * Follow below steps on all the 3 nodes
