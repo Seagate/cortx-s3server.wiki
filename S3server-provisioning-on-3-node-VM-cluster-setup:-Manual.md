@@ -70,7 +70,7 @@
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
 
 # Start services for I/O 
-1. [Create CDF file](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-cdf-file)
+1. [Hare bootstrap](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-cdf-file)
 
 # Optional Test and Teardown (Mini-Provisioning) steps (To be run all 3 nodes)
 ### S3:Test
