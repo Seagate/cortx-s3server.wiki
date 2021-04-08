@@ -54,17 +54,17 @@
 * Follow below steps on all the 3 nodes
 ### S3:Post_Install
 1. [utils_setup post_install](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#post-install-on-all-nodes)
-2. `$/opt/seagate/cortx/motr/bin/motr_setup post_install --config json:///root/provisioner_cluster.json`
+2. `$/opt/seagate/cortx/motr/bin/motr_setup post_install --config "yaml:///opt/seagate/cortx/motr/conf/motr.post_install.tmpl"`
 3. `$/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"`
 ### S3:Prepare
-    $/opt/seagate/cortx/motr/bin/motr_setup prepare --config json:///root/provisioner_cluster.json 
+    $/opt/seagate/cortx/motr/bin/motr_setup prepare --config "yaml:///opt/seagate/cortx/motr/conf/motr.prepare.tmpl"
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
 * All 3rd party services are expected to be run before config stage as per [CORTX Components Mini Provisioning Deliverables](https://seagate-systems.atlassian.net/wiki/spaces/PRIVATECOR/pages/84803862/CORTX+Components+Mini+Provisioner+Deliverables) 
 * Use [s3prov_start_services.sh](https://github.com/Seagate/cortx-s3server/blob/main/scripts/s3prov_start_services.sh) to run required 3rd party services
     >`sh ./s3prov_start_services.sh haproxy slapd rsyslog sshd`
 * [utils_setup config](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#config-on-all-nodes)
-* >`/opt/seagate/cortx/motr/bin/motr_setup config --config json:///root/provisioner_cluster.json`
+* >`/opt/seagate/cortx/motr/bin/motr_setup config --config "yaml:///opt/seagate/cortx/motr/conf/motr.config.tmpl"`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
 ### S3:Init
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
