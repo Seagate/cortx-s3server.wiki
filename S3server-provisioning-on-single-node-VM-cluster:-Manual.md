@@ -131,8 +131,10 @@
 
 # Optional Test and Teardown (Mini-Provisioning) steps
 ### S3:Test
-    1. Install test RPM if not already installed
-    2. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node" --plan "test_plan"
+    1. Add third party repo using this command yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/uploads/centos/centos-7.8.2003/
+    2. Install test RPM if not already installed.
+    3. Make sure /etc/hosts is properly configured.
+    4. $/opt/seagate/cortx/s3/bin/s3_setup test --config "yaml:///opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node"
 ### S3:Reset
     $/opt/seagate/cortx/s3/bin/s3_setup reset --config "yaml:///opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node"
 ### S3:Cleanup
