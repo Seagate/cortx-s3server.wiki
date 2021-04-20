@@ -38,7 +38,8 @@
     3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
         1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
     4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node`
-        1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+        1. Replace TMPL_ROOT_SECRET_KEY with output of **step 7(ii)**
+        2. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
     5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
         1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
 
