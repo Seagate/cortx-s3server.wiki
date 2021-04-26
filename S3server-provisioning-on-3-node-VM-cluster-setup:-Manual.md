@@ -6,6 +6,8 @@
        >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/3rd_party/lustre/custom/tcp/`
    2. cortx iso
        >`$yum-config-manager --add-repo http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-399/cortx_iso/`
+   3. 3rd party libraries
+       >`$yum-config-manager --add-repo=http://cortx-storage.colo.seagate.com/releases/cortx/github/integration-custom-ci/centos-7.8.2003/custom-build-1120/3rd_party/` 
 3. Install S3 Server rpm on all the 3 nodes
    >`$yum install -y --nogpgcheck cortx-s3server`
 4. [Machine-ID of all 3 VMs](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes)
