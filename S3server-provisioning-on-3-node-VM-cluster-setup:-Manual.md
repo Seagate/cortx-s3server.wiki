@@ -84,3 +84,14 @@
 ### S3:Cleanup
    >$/opt/seagate/cortx/s3/bin/s3_setup cleanup --config "yaml:///opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node"
    
+# Optional Pre-Upgrade and Post-Upgrade steps
+### Stop the cluster (On primary node).
+    $hctl shutdown
+### S3:Pre-Upgrade (All nodes)
+    $/opt/seagate/cortx/s3/bin/s3_setup preupgrade
+### S3:RPM-Upgrade (All nodes)
+    $yum upgrade cortx-s3server-2.0.0-1613_git23fcb199_el7.x86_64.rpm -y
+### S3:Post-Upgrade (All nodes)
+    $/opt/seagate/cortx/s3/bin/s3_setup postupgrade
+### Start the cluster (On primary node).
+    $hctl bootstrap <CDF yaml file>
