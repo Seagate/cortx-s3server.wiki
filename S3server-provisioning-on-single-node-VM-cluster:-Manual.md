@@ -145,7 +145,7 @@
 
 
 # Optional Pre-Upgrade and Post-Upgrade steps
-    2. Stop the cluster.
+    Stop the cluster.
     > 
     >`$hctl shutdown`
     >
@@ -155,8 +155,7 @@
     $yum upgrade cortx-s3server-2.0.0-1613_git23fcb199_el7.x86_64.rpm -y
 ### S3:Post-Upgrade
     $/opt/seagate/cortx/s3/bin/s3_setup postupgrade
-    1. Install test RPM if not already installed.
-    2. Start the cluster.
+    Start the cluster.
     > 
     >`$hctl bootstrap /tmp/singlenode.yaml`
     >
