@@ -154,7 +154,7 @@
 ### S3:Post-Upgrade
     $/opt/seagate/cortx/s3/bin/s3_setup postupgrade
 ### Start the cluster
-    $hctl bootstrap <CDF yaml file - /tmp/singlenode.yaml
+    $hctl bootstrap /tmp/singlenode.yaml
     
 
 
