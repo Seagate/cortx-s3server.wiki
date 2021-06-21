@@ -13,9 +13,10 @@
 4. [Machine-ID of all 3 VMs](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.#create-a-machine-id---required-only-for-vm-not-on-hw---run-this-on-all-nodes)
 5. FQDN of all 3 VMs
    >`$hostname`
+   * uniqueness of FQDN is assumed
 6. Cluster-ID
    >Note down cluster-id from file: `/opt/seagate/cortx/s3/s3backgrounddelete/s3_cluster.yaml`.
-   * uniqueness of FQDN is assumed
+   Please edit this file (and template file in step 8) if the non-default cluster-ID is used
 7. Openldap credentials. Execute below commands on any of the 3 VMs
    1. `$s3cipher generate_key --const_key 'cortx'`
    2. `$s3cipher encrypt --data "**any-string-of-your-choice as LDAP root secret key**" --key '**output of 7(i) step**'`
