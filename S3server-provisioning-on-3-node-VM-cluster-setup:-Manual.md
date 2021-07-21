@@ -36,11 +36,7 @@
        5. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
    3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
        1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
-   4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node`
-       1. Replace TMPL_ROOT_SECRET_KEY with output of **step 7(ii)**
-       2. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
-   5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
-       1. Replace TMPL_SGIAM_SECRET_KEY with output of step 7(iii)
+   
    * Add/Set **srvnode-1.data.public** as `Public IP` of VM-1 and **srvnode-1.data.private** as `Private IP` of VM-1 in `/etc/hosts` file of VM-1
    * Add/Set **srvnode-2.data.public** as `Public IP` of VM-2 and **srvnode-2.data.private** as `Private IP` of VM-2 in `/etc/hosts` file of VM-2
    * Add/Set **srvnode-3.data.public** as `Public IP` of VM-3 and **srvnode-3.data.private** as `Private IP` of VM-3 in `/etc/hosts` file of VM-3
