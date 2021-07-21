@@ -39,11 +39,7 @@
         5. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
     3. `/opt/seagate/cortx/s3/conf/s3.test.tmpl.1-node`
         1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
-    4. `/opt/seagate/cortx/s3/conf/s3.reset.tmpl.1-node`
-        1. Replace TMPL_ROOT_SECRET_KEY with output of **step 7(ii)**
-        2. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
-    5. `/opt/seagate/cortx/s3/conf/s3.cleanup.tmpl.1-node`
-        1. Replace TMPL_SGIAM_SECRET_KEY with output of **step 7(iii)**
+
 
     * Add/set **'srvnode-1.data.public'** to entry containing 'Public IP' in `/etc/hosts` file
     * Add/set **'srvnode-1.data.private'** to entry containing 'private IP' in `/etc/hosts` file
@@ -51,24 +47,24 @@
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
 * If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) 
 * (Optional) If you need client certificates on your client node, create /etc/ssl/stx-s3-clients/s3/ca.crt file and copy contents from here : [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/s3clients/files/ca.crt) on your client machine.
-* Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites)
-* Generate cortx-py-utils config json file (/tmp/cortx-config-new) Refer wiki [cortx-py-utils-single-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys)
+* Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites). Mini-provisioning for s3server and utils will happen alongside as per below steps. 
+Reference wiki for cortx-py-utils - [cortx-py-utils-single-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys)
 
 # S3server Mini Provisioning
 ### S3:Post_Install
-    $/opt/seagate/cortx/utils/bin/utils_setup post_install --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.post_install.tmpl.1-node
     $/opt/seagate/cortx/s3/bin/s3_setup post_install --config "yaml:///opt/seagate/cortx/s3/conf/s3.post_install.tmpl.1-node"
 ### S3:Prepare
-    $/opt/seagate/cortx/utils/bin/utils_setup prepare --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/utils/bin/utils_setup post_install --config yaml:///tmp/utils.prepare.tmpl.1-node
     $/opt/seagate/cortx/s3/bin/s3_setup prepare --config "yaml:///opt/seagate/cortx/s3/conf/s3.prepare.tmpl.1-node"
 ### S3:Config
 * All 3rd party services are expected to be run before config stage as per [CORTX Components Mini Provisioning Deliverables](https://seagate-systems.atlassian.net/wiki/spaces/PRIVATECOR/pages/84803862/CORTX+Components+Mini+Provisioner+Deliverables) 
 * Use [s3prov_start_services.sh](https://github.com/Seagate/cortx-s3server/blob/main/scripts/s3prov_start_services.sh) to run required 3rd party services
     >`$sh ./s3prov_start_services.sh haproxy slapd rsyslog sshd`
-* >`/opt/seagate/cortx/utils/bin/utils_setup config --config "json:///tmp/cortx-config-new"`
+* >`/opt/seagate/cortx/utils/bin/utils_setup config --config yaml:///tmp/utils.config.tmpl.1-node`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node"`
 ### S3:Init
-    $/opt/seagate/cortx/utils/bin/utils_setup init --config "json:///tmp/cortx-config-new"
+    $/opt/seagate/cortx/utils/bin/utils_setup init --config yaml:///tmp/utils.init.tmpl.1-node
     $/opt/seagate/cortx/s3/bin/s3_setup init --config "yaml:///opt/seagate/cortx/s3/conf/s3.init.tmpl.1-node"
 
 # Start s3server and motr for I/O 
