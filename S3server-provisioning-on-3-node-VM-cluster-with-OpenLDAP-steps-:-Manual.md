@@ -69,7 +69,7 @@
 * Use [s3prov_start_services.sh](https://github.com/Seagate/cortx-s3server/blob/main/scripts/s3prov_start_services.sh) to run required 3rd party services
     >`sh ./s3prov_start_services.sh haproxy slapd rsyslog sshd`
 * [utils_setup config](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#config-on-all-nodes)
-* >'$/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.3-node"'
+* >`$/opt/seagate/cortx/utils/bin/openldap_setup config --config "yaml:///opt/seagate/cortx/utils/conf/openldap.config.tmpl.3-node"`
 * >`/opt/seagate/cortx/motr/bin/motr_setup config --config "yaml:///opt/seagate/cortx/motr/conf/motr.config.tmpl"`
 * >`$/opt/seagate/cortx/s3/bin/s3_setup config --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.3-node"`
 ### S3:Init
