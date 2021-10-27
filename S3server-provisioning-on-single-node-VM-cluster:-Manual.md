@@ -45,8 +45,8 @@
     * Add/set **'srvnode-1.data.private'** to entry containing 'private IP' in `/etc/hosts` file
 
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file
-* If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/misc_pkgs/ssl_certs/files/stx.pem) 
-* (Optional) If you need client certificates on your client node, create /etc/ssl/stx-s3-clients/s3/ca.crt file and copy contents from here : [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/pre-cortx-1.0/srv/components/s3clients/files/ca.crt) on your client machine.
+* If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/srv/components/misc_pkgs/ssl_certs/files/stx.pem) 
+* (Optional) If you need client certificates on your client node, create /etc/ssl/stx-s3-clients/s3/ca.crt file and copy contents from here : [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/main/srv/components/s3clients/files/ca.crt) on your client machine.
 * Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#pre-requisites). Mini-provisioning for s3server and utils will happen alongside as per below steps. 
 Reference wiki for cortx-py-utils - [cortx-py-utils-single-node-manual-provisioning](https://github.com/Seagate/cortx-utils/wiki/%22cortx-py-utils%22-single-node-manual-provisioning#sample-json-file-representing-confstore-keys)
 
