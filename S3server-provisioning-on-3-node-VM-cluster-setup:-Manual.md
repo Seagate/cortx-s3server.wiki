@@ -41,8 +41,8 @@
    * Add/Set **srvnode-2.data.public** as `Public IP` of VM-2 and **srvnode-2.data.private** as `Private IP` of VM-2 in `/etc/hosts` file of VM-2
    * Add/Set **srvnode-3.data.public** as `Public IP` of VM-3 and **srvnode-3.data.private** as `Private IP` of VM-3 in `/etc/hosts` file of VM-3
 
-* If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://github.com/Seagate/cortx-prvsnr/blob/main/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
-* (Optional) If you need client certificates on your client node, create /etc/ssl/stx-s3-clients/s3/ca.crt file and copy contents from here : [ca.crt](https://github.com/Seagate/cortx-prvsnr/blob/main/srv/components/s3clients/files/ca.crt) on your client machine.
+* If not existing, create /etc/ssl/stx/stx.pem file and copy contents from here : [stx.pem](https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/srv/components/misc_pkgs/ssl_certs/files/stx.pem) on all the 3 nodes.
+* (Optional) If you need client certificates on your client node, create /etc/ssl/stx-s3-clients/s3/ca.crt file and copy contents from here : [ca.crt](https://raw.githubusercontent.com/Seagate/cortx-prvsnr/main/srv/components/s3clients/files/ca.crt) on your client machine.
 * If found, comment the lines containing "PROFILE=SYSTEM" from /etc/haproxy/haproxy.cfg file on all the 3 nodes
 * Follow all the **pre-requisite** steps for [cortx-py-utils](https://github.com/Seagate/cortx-utils/wiki/cortx-py-utils-multi-node-manual-provisioning#pre-requisites) on all 3 nodes
 * Make sure [cortx-motr](https://github.com/Seagate/cortx-motr/wiki/Motr-deployment-using-motr_setup-on-Threenode-VM.) 'Pre-requisites' conditions are satisfied.
