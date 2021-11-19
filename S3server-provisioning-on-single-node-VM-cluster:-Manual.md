@@ -148,11 +148,11 @@ Reference wiki for cortx-py-utils - [cortx-py-utils-single-node-manual-provision
 ### Stop the cluster
     $hctl shutdown
 ### S3:Pre-Upgrade
-    $/opt/seagate/cortx/s3/bin/s3_setup preupgrade
+    $/opt/seagate/cortx/s3/bin/s3_setup preupgrade --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node"
 ### S3:RPM-Upgrade
     $yum upgrade cortx-s3server-2.0.0-1613_git23fcb199_el7.x86_64.rpm -y
 ### S3:Post-Upgrade
-    $/opt/seagate/cortx/s3/bin/s3_setup postupgrade
+    $/opt/seagate/cortx/s3/bin/s3_setup postupgrade --config "yaml:///opt/seagate/cortx/s3/conf/s3.config.tmpl.1-node"
 ### Start the cluster
     $hctl bootstrap /tmp/singlenode.yaml
     
